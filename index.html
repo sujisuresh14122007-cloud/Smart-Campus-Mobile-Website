@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus360 - Smart Campus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginPage" class="page login-page">
+        <div class="login-box">
+            <div class="logo">🎓</div>
+
+            <h1>Campus360</h1>
+            <p class="subtitle">Your Campus, One Smart App</p>
+
+            <p class="college">
+                Sir Isaac Newton College of Engineering and Technology
+            </p>
+
+            <input type="text" id="regNo" placeholder="Register Number">
+            <input type="password" id="password" placeholder="Password">
+
+            <button class="primary-btn" onclick="login()">Login</button>
+
+            <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+
+            <p id="loginMessage"></p>
+
+            <div class="demo-login">
+                <small>Demo Login</small><br>
+                Register No: 23CSE101<br>
+                Password: 123456
+            </div>
+        </div>
+    </section>
+
+
+    <!-- HOME -->
+    <section id="homePage" class="page hidden">
+
+        <header>
+            <div>
+                <small>Good Morning 👋</small>
+                <h2>Ravi Kumar</h2>
+            </div>
+
+            <div class="header-icon">🔔</div>
+        </header>
+
+        <div class="welcome-card">
+            <div>
+                <p>Welcome back!</p>
+                <h2>Campus360</h2>
+                <small>Smart Campus • SINET</small>
+            </div>
+            <div class="student-icon">🎓</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <span>📊</span>
+                <h3>87%</h3>
+                <p>Attendance</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📚</span>
+                <h3>2</h3>
+                <p>Assignments</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📝</span>
+                <h3>5 Days</h3>
+                <p>Next Exam</p>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Quick Services</h3>
+
+        <div class="services-grid">
+
+            <button onclick="showPage('academicPage')">
+                📚
+                <span>Academic</span>
+            </button>
+
+            <button onclick="showPage('timetablePage')">
+                🕐
+                <span>Timetable</span>
+            </button>
+
+            <button onclick="showPage('busPage')">
+                🚌
+                <span>Bus</span>
+            </button>
+
+            <button onclick="showPage('mapPage')">
+                🗺️
+                <span>Campus Map</span>
+            </button>
+
+            <button onclick="showPage('libraryPage')">
+                📖
+                <span>Library</span>
+            </button>
+
+            <button onclick="showPage('complaintPage')">
+                📝
+                <span>Complaint</span>
+            </button>
+
+            <button onclick="showPage('aiPage')">
+                🤖
+                <span>Campus AI</span>
+            </button>
+
+            <button onclick="showPage('notificationPage')">
+                📢
+                <span>Notices</span>
+            </button>
+
+        </div>
+
+        <h3 class="section-title">Today's Timetable</h3>
+
+        <div class="class-card">
+            <strong>09:00 AM</strong>
+            <div>
+                <b>Data Structures</b>
+                <small>Room 204 • Dr. Kumar</small>
+            </div>
+        </div>
+
+        <div class="class-card">
+            <strong>10:00 AM</strong>
+            <div>
+                <b>DBMS</b>
+                <small>Room 305 • Prof. Priya</small>
+            </div>
+        </div>
+
+        <div class="class-card">
+            <strong>11:15 AM</strong>
+            <div>
+                <b>Mathematics</b>
+                <small>Room 201 • Mr. Arun</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ACADEMIC -->
+    <section id="academicPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('homePage')">←</button>
+            <h2>Academic</h2>
+        </div>
+
+        <div class="academic-card">
+            <span>📊</span>
+            <div>
+                <h3>Attendance</h3>
+                <p>Overall Attendance</p>
+                <strong>87%</strong>
+            </div>
+        </div>
+
+        <div class="academic-card">
+            <span>📝</span>
+            <div>
+                <h3>Internal Marks</h3>
+                <p>Average Internal Mark</p>
+                <strong>82%</strong>
+            </div>
+        </div>
+
+        <div class="academic-card"
+             onclick="showPage('timetablePage')">
+            <span>🕐</span>
+            <div>
+                <h3>Timetable</h3>
+                <p>View today's classes</p>
+            </div>
+        </div>
+
+        <div class="academic-card">
+            <span>📚</span>
+            <div>
+                <h3>Assignments</h3>
+                <p>2 pending assignments</p>
+            </div>
+        </div>
+
+        <div class="academic-card">
+            <span>📅</span>
+            <div>
+                <h3>Examination</h3>
+                <p>Next exam in 5 days</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- TIMETABLE -->
+    <section id="timetablePage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('homePage')">←</button>
+            <h2>Timetable</h2>
+        </div>
+
+        <div class="days">
+            <button>Mon</button>
+            <button>Tue</button>
+            <button>Wed</button>
+            <button>Thu</button>
+            <button>Fri</button>
+        </div>
+
+        <div class="class-card">
+            <strong>09:00</strong>
+            <div>
+                <b>Data Structures</b>
+                <small>Room 204</small>
+            </div>
+        </div>
+
+        <div class="class-card">
+            <strong>10:00</strong>
+            <div>
+                <b>Database Management</b>
+                <small>Room 305</small>
+            </div>
+        </div>
+
+        <div class="class-card">
+            <strong>11:15</strong>
+            <div>
+                <b>Mathematics</b>
+                <small>Room 201</small>
+            </div>
+        </div>
+
+        <div class="class-card">
+            <strong>02:00</strong>
+            <div>
+                <b>Computer Networks</b>
+                <small>Lab 2</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section id="servicesPage" class="page hidden">
+
+        <div class="top-bar">
+            <h2>Campus Services</h2>
+        </div>
+
+        <div class="big-services">
+
+            <button onclick="showPage('libraryPage')">
+                📚
+                <b>Library</b>
+                <small>Search books & resources</small>
+            </button>
+
+            <button onclick="showPage('busPage')">
+                🚌
+                <b>Bus Tracking</b>
+                <small>Track college buses</small>
+            </button>
+
+            <button onclick="showPage('mapPage')">
+                🗺️
+                <b>Campus Map</b>
+                <small>Find campus locations</small>
+            </button>
+
+            <button>
+                🍴
+                <b>Canteen</b>
+                <small>View canteen services</small>
+            </button>
+
+            <button>
+                🏠
+                <b>Hostel</b>
+                <small>Hostel information</small>
+            </button>
+
+            <button onclick="showPage('complaintPage')">
+                📝
+                <b>Complaint & Feedback</b>
+                <small>Submit a complaint</small>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIBRARY -->
+    <section id="libraryPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('servicesPage')">←</button>
+            <h2>Smart Library</h2>
+        </div>
+
+        <input type="text" placeholder="🔍 Search books...">
+
+        <div class="book-card">
+            <span>📘</span>
+            <div>
+                <b>Data Structures</b>
+                <small>Available • Library Rack A12</small>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <span>📗</span>
+            <div>
+                <b>Database Systems</b>
+                <small>Available • Library Rack B05</small>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <span>📕</span>
+            <div>
+                <b>Computer Networks</b>
+                <small>Issued • Return in 5 days</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BUS -->
+    <section id="busPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('servicesPage')">←</button>
+            <h2>Smart Bus Tracking</h2>
+        </div>
+
+        <div class="bus-card">
+
+            <div class="bus-icon">🚌</div>
+
+            <h2>Bus No. 12</h2>
+
+            <p>Route</p>
+            <b>Nagapattinam → Pappakovil → College</b>
+
+            <hr>
+
+            <p>📍 Current Location</p>
+            <strong>Pappakovil Bus Stop</strong>
+
+            <p>⏱️ Estimated Arrival</p>
+            <strong>10 Minutes</strong>
+
+        </div>
+
+        <h3>Bus Stops</h3>
+
+        <div class="stop">Nagapattinam <span>✓</span></div>
+        <div class="stop">Pappakovil <span>●</span></div>
+        <div class="stop">College <span>○</span></div>
+
+    </section>
+
+
+    <!-- MAP -->
+    <section id="mapPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('servicesPage')">←</button>
+            <h2>Campus Map</h2>
+        </div>
+
+        <input type="text" placeholder="🔍 Where do you want to go?">
+
+        <div class="campus-map">
+
+            <div class="map-location gate">🚪 Main Gate</div>
+
+            <div class="map-location admin">🏢 Admin Block</div>
+
+            <div class="map-location library">📚 Library</div>
+
+            <div class="map-location academic">🎓 Academic Block</div>
+
+            <div class="map-location canteen">🍴 Canteen</div>
+
+            <div class="map-location hostel">🏠 Hostel</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTIFICATIONS -->
+    <section id="notificationPage" class="page hidden">
+
+        <div class="top-bar">
+            <h2>Notifications</h2>
+        </div>
+
+        <div class="notification unread">
+            <span>📢</span>
+            <div>
+                <b>College Announcement</b>
+                <p>College will remain closed tomorrow.</p>
+                <small>10 minutes ago</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <span>📝</span>
+            <div>
+                <b>Examination Update</b>
+                <p>Internal examination schedule published.</p>
+                <small>2 hours ago</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <span>🎓</span>
+            <div>
+                <b>Placement Notification</b>
+                <p>New placement opportunity available.</p>
+                <small>Yesterday</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <span>🎉</span>
+            <div>
+                <b>College Event</b>
+                <p>Technical symposium registration started.</p>
+                <small>Yesterday</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- AI -->
+    <section id="aiPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('homePage')">←</button>
+            <h2>Campus AI 🤖</h2>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+
+            <div class="bot-message">
+                Hi! I'm Campus AI. How can I help you?
+            </div>
+
+        </div>
+
+        <div class="quick-questions">
+
+            <button onclick="askAI('library')">
+                Where is the library?
+            </button>
+
+            <button onclick="askAI('attendance')">
+                My attendance?
+            </button>
+
+            <button onclick="askAI('timetable')">
+                Today's timetable?
+            </button>
+
+            <button onclick="askAI('exam')">
+                Next exam?
+            </button>
+
+        </div>
+
+        <div class="chat-input">
+            <input id="aiInput" placeholder="Ask Campus AI...">
+            <button onclick="sendAI()">➤</button>
+        </div>
+
+    </section>
+
+
+    <!-- COMPLAINT -->
+    <section id="complaintPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('servicesPage')">←</button>
+            <h2>Complaint & Feedback</h2>
+        </div>
+
+        <select id="category">
+            <option>Select Category</option>
+            <option>Academic</option>
+            <option>Transport</option>
+            <option>Hostel</option>
+            <option>Library</option>
+            <option>Facilities</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="complaint"
+                  placeholder="Describe your complaint..."></textarea>
+
+        <button class="primary-btn" onclick="submitComplaint()">
+            Submit Complaint
+        </button>
+
+        <p id="complaintMessage"></p>
+
+        <div class="tracking">
+            <h3>Complaint Status</h3>
+            <p>🟢 Submitted</p>
+            <p>🟡 Under Review</p>
+            <p>⚪ Resolved</p>
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+    <section id="profilePage" class="page hidden">
+
+        <div class="top-bar">
+            <h2>My Profile</h2>
+        </div>
+
+        <div class="profile">
+
+            <div class="profile-photo">👤</div>
+
+            <h2>Ravi Kumar</h2>
+
+            <p>23CSE101</p>
+
+            <div class="profile-info">
+                <p><b>Department:</b> Computer Science Engineering</p>
+                <p><b>Year:</b> III Year</p>
+                <p><b>Section:</b> A</p>
+                <p><b>Email:</b> student@example.com</p>
+            </div>
+
+            <button class="secondary-btn">Edit Profile</button>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- HELP -->
+    <section id="helpPage" class="page hidden">
+
+        <div class="top-bar">
+            <button onclick="showPage('homePage')">←</button>
+            <h2>Help & Emergency</h2>
+        </div>
+
+        <button class="help-card">🚨 Emergency</button>
+        <button class="help-card">🔒 Campus Security</button>
+        <button class="help-card">🏢 College Office</button>
+        <button class="help-card">💻 Technical Support</button>
+        <button class="help-card">❓ FAQ</button>
+
+        <button class="emergency-btn" onclick="emergencyAlert()">
+            🚨 EMERGENCY HELP
+        </button>
+
+    </section>
+
+
+    <!-- BOTTOM NAV -->
+    <nav id="bottomNav" class="bottom-nav hidden">
+
+        <button onclick="showPage('homePage')">
+            🏠
+            <span>Home</span>
+        </button>
+
+        <button onclick="showPage('academicPage')">
+            📚
+            <span>Academic</span>
+        </button>
+
+        <button onclick="showPage('servicesPage')">
+            🏫
+            <span>Services</span>
+        </button>
+
+        <button onclick="showPage('notificationPage')">
+            🔔
+            <span>Alerts</span>
+        </button>
+
+        <button onclick="showPage('profilePage')">
+            👤
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
